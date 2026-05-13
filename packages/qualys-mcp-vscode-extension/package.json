@@ -1,0 +1,94 @@
+{
+  "name": "qualys-mcp-vscode-extension",
+  "displayName": "Qualys MCP Server",
+  "description": "VS Code extension providing Qualys vulnerability management tools via MCP",
+  "version": "0.1.0",
+  "publisher": "bhayanak",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bhayanak/qualys-mcp-server"
+  },
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "icon": "logo.png",
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "qualys-mcp",
+        "label": "Qualys MCP Server"
+      }
+    ],
+    "configuration": {
+      "title": "Qualys MCP Server",
+      "properties": {
+        "qualysMcp.username": {
+          "type": "string",
+          "default": "",
+          "description": "Qualys platform username"
+        },
+        "qualysMcp.password": {
+          "type": "string",
+          "default": "",
+          "description": "Qualys platform password"
+        },
+        "qualysMcp.pod": {
+          "type": "string",
+          "default": "US1",
+          "enum": [
+            "US1", "US2", "US3", "US4",
+            "EU1", "EU2", "EU3",
+            "IN1", "CA1", "AE1", "UK1", "AU1", "KSA1"
+          ],
+          "description": "Qualys Platform POD"
+        },
+        "qualysMcp.baseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Override auto-derived API URL (optional)"
+        },
+        "qualysMcp.gatewayUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Override auto-derived gateway URL (optional)"
+        },
+        "qualysMcp.sslVerify": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable TLS certificate verification"
+        },
+        "qualysMcp.timeoutMs": {
+          "type": "number",
+          "default": 60000,
+          "description": "Request timeout in milliseconds"
+        },
+        "qualysMcp.cacheTtlMs": {
+          "type": "number",
+          "default": 300000,
+          "description": "Cache TTL in milliseconds"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "package": "node build.cjs && npx @vscode/vsce package --no-dependencies --out qualys-mcp-0.1.0.vsix",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.99.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0",
+    "@vscode/vsce": "^3.2.0"
+  }
+}
