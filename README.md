@@ -43,7 +43,7 @@ A TypeScript MCP server that gives AI assistants (Claude, GitHub Copilot, Cursor
 
 ### Option 1: VS Code Extension
 
-1. Install the VSIX: `code --install-extension qualys-mcp-0.1.0.vsix`
+1. Install extension from visual studio marketplace
 2. Configure settings: `Cmd+,` → search "Qualys MCP"
 3. Set username, password, and POD
 4. The server appears automatically in the MCP Servers panel
