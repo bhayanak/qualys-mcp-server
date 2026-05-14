@@ -2,12 +2,6 @@
 
 VS Code extension that automatically registers the Qualys MCP Server, making all 7 security tools available in GitHub Copilot Chat and other MCP-compatible AI assistants.
 
-## Installation
-
-Install the `.vsix` file:
-```bash
-code --install-extension qualys-mcp-0.1.0.vsix
-```
 
 ## Settings
 
